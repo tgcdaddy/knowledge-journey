@@ -1087,5 +1087,38 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
+<script>
+/* Google Play app (TWA) compliance: hide outside-payment links and activation steps */
+(function(){
+  var PKG='com.islamsabry.knowledgejourney',inTwa=false;
+  try{
+    if(!inTwa&&/[?&]twa=1/.test(location.search))inTwa=true;
+    if(!inTwa&&document.referrer.indexOf('android-app://'+PKG)===0){sessionStorage.setItem('rmy_twa','1');inTwa=true;}
+    if(!inTwa&&sessionStorage.getItem('rmy_twa')==='1')inTwa=true;
+  }catch(e){}
+  if(!inTwa)return;
+  function q(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
+  q('a[href*="paypal.com"],a[href*="wa.me"],a[href*="ig.me"]').forEach(function(n){n.remove();});
+  q('button[onclick*="showHowTo"],button[onclick*="showActiv"]').forEach(function(n){n.remove();});
+  ['howToOv','activOv'].forEach(function(id){var n=document.getElementById(id);if(n)n.remove();});
+  q('#upgradeOverlay span[style*="line-through"],#upgrOv span[style*="line-through"]').forEach(function(n){var b=n.parentElement;if(b)b.remove();});
+  var ab=document.querySelector('#aboutOverlay .btn-teal');
+  if(ab&&!document.getElementById('rmySupport')){
+    var a=document.createElement('a');a.id='rmySupport';a.href='mailto:en_islam_sabry@yahoo.com';
+    a.textContent='✉️ تواصل معنا';
+    a.style.cssText='display:block;text-align:center;margin:0 0 10px;padding:11px;border-radius:14px;background:var(--cream);color:var(--teal);font-weight:700;font-size:14px;text-decoration:none;';
+    ab.parentNode.insertBefore(a,ab);
+    [['https://wa.me/971505993064','واتساب','linear-gradient(135deg,#25D366,#128C7E)'],['https://ig.me/m/daily.knowledge.journey','إنستجرام','linear-gradient(135deg,#f09433,#dc2743,#bc1888)']].forEach(function(c){
+      var l=document.createElement('a');l.href=c[0];l.target='_blank';l.rel='noopener';
+      l.textContent='تواصل عبر '+c[1];
+      l.style.cssText='display:block;text-align:center;margin:0 0 10px;padding:11px;border-radius:14px;background:'+c[2]+';color:#fff;font-weight:700;font-size:14px;text-decoration:none;';
+      ab.parentNode.insertBefore(l,ab);
+    });
+  }
+  q('#upgradeOverlay p,#upgrOv p').forEach(function(p){
+    if(p.textContent.indexOf('ابعت رمز جهازك')>-1)p.textContent='الشراء داخل التطبيق سيتوفر قريبًا عبر جوجل بلاي.';
+  });
+})();
+</script>
 </body>
 </html>
