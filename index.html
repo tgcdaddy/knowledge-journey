@@ -342,6 +342,9 @@ GOOGLE PLAY GUIDE — خطوات رفع التطبيق على Google Play:
   }
 
 </style>
+<style>/* Samsung/Android: keep 2 tiles per row, clean footer and version line wrapping */
+@media (max-width:767px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+footer{line-height:1.8;} footer .fpart{display:inline-block;white-space:nowrap;} @media (max-width:420px){footer{font-size:11px;} footer .fsep{display:none;} footer .fpart{display:block;}}</style>
 </head>
 <body>
 <div class="overlay hidden" id="welcomeOverlay">
@@ -423,7 +426,7 @@ GOOGLE PLAY GUIDE — خطوات رفع التطبيق على Google Play:
       </div>
     </div>
   </div>
-  <footer>صُنع بحب لرحلة تعلّم ممتعة كل يوم 🌟 &nbsp;|&nbsp; © 2026 <b>Eng. Islam Sabry</b></footer>
+  <footer><span class="fpart">صُنع بحب لرحلة تعلّم ممتعة كل يوم 🌟</span> <span class="fsep">|</span> <span class="fpart">© 2026 <b>Eng. Islam Sabry</b></span></footer>
 </div>
 
 
@@ -614,7 +617,7 @@ GOOGLE PLAY GUIDE — خطوات رفع التطبيق على Google Play:
   <div class="welcome-card" onclick="event.stopPropagation()" style="max-width:380px;">
     <div class="wave">📘</div>
         <h2 style="font-size:22px;margin:4px 0;">رحلة المعرفة اليومية</h2>
-    <p style="font-size:13px;color:var(--gold-deep);margin:0 0 18px;font-family:'IBM Plex Sans Arabic';">Daily Knowledge Journey — v2.7.1 (Web)</p>
+    <p style="font-size:13px;color:var(--gold-deep);margin:0 0 18px;font-family:'IBM Plex Sans Arabic';white-space:nowrap;font-size:clamp(10px,3.1vw,13px);">Daily Knowledge Journey — v2.7.1 (Web 2)</p>
     <div style="background:var(--cream);border-radius:14px;padding:14px 16px;text-align:right;margin-bottom:16px;">
       <p style="margin:0 0 8px;font-size:14px;color:var(--teal);"><b>التصميم والتطوير:</b><br>Eng. Islam Sabry</p>
       <p style="margin:0 0 8px;font-size:13px;color:var(--teal-light);font-family:'IBM Plex Sans Arabic';">📧 en_islam_sabry@yahoo.com</p>
